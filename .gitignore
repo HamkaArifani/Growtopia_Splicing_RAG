@@ -1,0 +1,55 @@
+#Docs
+AGENTS.md
+
+#environment
+.env
+.env.local
+.env.*.local
+
+#python and environment
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+#ide
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+#notebook checkpoint
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+#model cache
+models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.onnx
+.cache/
+huggingface/
+
+#local index
+indexes/
+*.faiss
+*.pkl
+*.index
+
+#raw scraping dump and temporary logs
+data/raw/
+logs/
+*.log
+
+#temporary evaluation result
+evaluation/results/*.tmp
