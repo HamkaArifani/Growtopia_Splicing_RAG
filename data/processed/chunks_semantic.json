@@ -1,0 +1,74 @@
+{
+  "chunk_count": 2,
+  "chunks": [
+    {
+      "id": "semantic_0000",
+      "text": "3D Glasses is a splicable face item. To splice 3D Glasses, combine Red Glass Block and Blue Glass Block. Achievement Block is a splicable solid foreground block. To splice Achievement Block, combine Art Wall and Wood Block. Acid is a splicable solid foreground pain block. To splice Acid, combine Cactus and Plumbing. Acid-Washed Skinny Jeans is a splicable pants item. To splice Acid-Washed Skinny Jeans, combine Acid and Blue Block.",
+      "sources": [
+        {
+          "title": "3D Glasses",
+          "url": "https://growtopiawiki.com/w/3D_Glasses"
+        },
+        {
+          "title": "Achievement Block",
+          "url": "https://growtopiawiki.com/w/Achievement_Block"
+        },
+        {
+          "title": "Acid",
+          "url": "https://growtopiawiki.com/w/Acid"
+        },
+        {
+          "title": "Acid-Washed Skinny Jeans",
+          "url": "https://growtopiawiki.com/w/Acid-Washed_Skinny_Jeans"
+        }
+      ],
+      "metadata": {
+        "chunking_method": "semantic",
+        "breakpoint_percentile_threshold": 95.0,
+        "sentence_start": 0,
+        "sentence_end": 8,
+        "sentence_count": 8,
+        "token_count": 70
+      }
+    },
+    {
+      "id": "semantic_0001",
+      "text": "Action Hero Stubble is a splicable face item. To splice Action Hero Stubble, combine Tiger Block and Movie Screen. Adventure Barrier is a splicable toggleable foreground block. To splice Adventure Barrier, combine Wood Block and Traffic Barricade. Adventure Brazier is a splicable non-solid foreground block. To splice Adventure Brazier, combine Campfire and Torch. Adventure Checkpoint is a splicable non-solid checkpoint foreground block. To splice Adventure Checkpoint, combine Happy Joy Plaque and Checkpoint. Adventure Idol Gate is a splicable toggleable foreground block. To splice Adventure Idol Gate, combine Dragon Gate and Yellow Block. Adventure Item - Banana is a splicable non-solid adventure item foreground block. To splice Adventure Item - Banana, combine Wall Like An Egyptian and Prehistoric Palm.",
+      "sources": [
+        {
+          "title": "Action Hero Stubble",
+          "url": "https://growtopiawiki.com/w/Action_Hero_Stubble"
+        },
+        {
+          "title": "Adventure Barrier",
+          "url": "https://growtopiawiki.com/w/Adventure_Barrier"
+        },
+        {
+          "title": "Adventure Brazier",
+          "url": "https://growtopiawiki.com/w/Adventure_Brazier"
+        },
+        {
+          "title": "Adventure Checkpoint",
+          "url": "https://growtopiawiki.com/w/Adventure_Checkpoint"
+        },
+        {
+          "title": "Adventure Idol Gate",
+          "url": "https://growtopiawiki.com/w/Adventure_Idol_Gate"
+        },
+        {
+          "title": "Adventure Item - Banana",
+          "url": "https://growtopiawiki.com/w/Adventure_Item_-_Banana"
+        }
+      ],
+      "metadata": {
+        "chunking_method": "semantic",
+        "breakpoint_percentile_threshold": 95.0,
+        "sentence_start": 8,
+        "sentence_end": 20,
+        "sentence_count": 12,
+        "token_count": 118
+      }
+    }
+  ],
+  "chunking_method": "semantic"
+}
