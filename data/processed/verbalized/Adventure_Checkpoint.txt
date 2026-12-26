@@ -1,0 +1,1 @@
+Adventure Checkpoint is a splicable non-solid checkpoint foreground block. To splice Adventure Checkpoint, combine Happy Joy Plaque and Checkpoint.

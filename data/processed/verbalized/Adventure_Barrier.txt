@@ -1,0 +1,1 @@
+Adventure Barrier is a splicable toggleable foreground block. To splice Adventure Barrier, combine Wood Block and Traffic Barricade.

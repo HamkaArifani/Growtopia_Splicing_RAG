@@ -1,0 +1,1 @@
+Adventure Brazier is a splicable non-solid foreground block. To splice Adventure Brazier, combine Campfire and Torch.
