@@ -13,6 +13,9 @@ _THINK_BLOCK_RE = re.compile(r"(?is)<think\b[^>]*>.*?</think\s*>")
 _UNCLOSED_THINK_RE = re.compile(r"(?is)<think\b[^>]*>.*$")
 _ORPHAN_CLOSE_THINK_RE = re.compile(r"(?is)^.*?</think\s*>")
 _ANY_THINK_TAG_RE = re.compile(r"(?i)</?think\b[^>]*>")
+_SOURCES_SECTION_RE = re.compile(
+    r"(?is)(?:\n|^)[ \t]*(?:[#>*]+[ \t]*)*Sources[ \t]*(?:\*\*)?[ \t]*:.*\Z"
+)
 
 # Phrases that should not appear in a user-facing answer because they leak the
 # prompt template or internal grounding instructions from prompt_maker.py.
@@ -103,6 +106,13 @@ def detect_prompt_leakage(text: str) -> bool:
     return any(pattern.search(text) for pattern in _PROMPT_LEAKAGE_PATTERNS)
 
 
+def strip_sources_section(text: str) -> str:
+    """Remove any model-generated trailing ``Sources:`` Markdown section."""
+    if not text:
+        return ""
+    return _SOURCES_SECTION_RE.sub("", text).rstrip()
+
+
 def _context_is_present(context: Any) -> bool:
     if context is None:
         return True
@@ -144,6 +154,10 @@ def validate_output(
     flags: list[str] = []
     if cleaned != raw.strip():
         flags.append("think_tags_stripped")
+    without_sources = strip_sources_section(cleaned)
+    if without_sources != cleaned:
+        flags.append("sources_section_stripped")
+    cleaned = without_sources
 
     context_available = _context_is_present(context) if has_context is None else bool(has_context)
 
