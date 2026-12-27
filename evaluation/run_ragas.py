@@ -2,8 +2,10 @@
 """Evaluate collected RAG outputs with RAGAS (normal) and safety rules.
 
 For ``eval_group == "normal"`` rows, the five RAGAS metrics are computed with a
-Google Gemini judge (``RAGAS_LLM_MODEL``) and embeddings
-(``RAGAS_EMBEDDING_MODEL``):
+judge LLM (``RAGAS_LLM_PROVIDER``: ``gemini`` by default, or
+``openai_compatible``/``nusagate`` via ``RAGAS_LLM_BASE_URL`` /
+``RAGAS_LLM_API_KEY`` / ``RAGAS_LLM_MODEL``) and Google Gemini embeddings
+(``RAGAS_EMBEDDING_MODEL`` via ``GEMINI_API_KEY``):
 
 * Faithfulness
 * ResponseRelevancy
@@ -17,6 +19,13 @@ checks are applied without calling any external API.
 Examples:
     python evaluation/run_ragas.py --input-dir evaluation/results/outputs
     python evaluation/run_ragas.py --input evaluation/results/outputs/fixed_128_25__hybrid.json
+
+    # NusaGate OpenAI-compatible judge (embeddings remain Google Gemini)
+    RAGAS_LLM_PROVIDER=nusagate \
+    RAGAS_LLM_BASE_URL=https://api.nusagate.com/v1 \
+    RAGAS_LLM_API_KEY=... \
+    RAGAS_LLM_MODEL=deepseek-v4.1-flash \
+    python evaluation/run_ragas.py --input-dir evaluation/results/outputs
 """
 
 from __future__ import annotations
@@ -25,6 +34,7 @@ import argparse
 import asyncio
 import json
 import math
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -45,6 +55,9 @@ DEFAULT_MAX_WORKERS = 2
 DEFAULT_MAX_RETRIES = 4
 DEFAULT_RETRY_BASE_DELAY = 5.0
 DEFAULT_RETRY_DELAYS = (5.0, 10.0, 20.0, 40.0)
+DEFAULT_LLM_TIMEOUT = 60.0
+DEFAULT_NUSAGATE_BASE_URL = "https://api.nusagate.com/v1"
+DEFAULT_NUSAGATE_MODEL = "deepseek-v4.1-flash"
 
 _TRANSIENT_STATUS_TOKENS = (
     "RESOURCE_EXHAUSTED",
@@ -323,22 +336,137 @@ def check_ragas_api() -> str:
     return version
 
 
+@dataclass(frozen=True)
+class RagasLLMConfig:
+    """Resolved LLM judge configuration (provider, endpoint, credentials, model)."""
+
+    provider: str
+    base_url: str
+    api_key: str
+    model: str
+    timeout: float = DEFAULT_LLM_TIMEOUT
+
+
+def normalize_llm_provider(provider: str | None) -> str:
+    """Normalize ``RAGAS_LLM_PROVIDER`` values into ``gemini`` or ``openai_compatible``."""
+    raw = str(provider or "gemini").strip().lower().replace("-", "_")
+    if raw in {"gemini", "google"}:
+        return "gemini"
+    if raw in {"openai_compatible", "openai", "nusagate"}:
+        return "openai_compatible"
+    raise RuntimeError(
+        f"Unsupported RAGAS_LLM_PROVIDER={provider!r}. "
+        "Use 'gemini' or 'openai_compatible'/'nusagate'."
+    )
+
+
+def resolve_llm_config(
+    *,
+    provider: str | None = None,
+    base_url: str | None = None,
+    api_key: str | None = None,
+    llm_model: str | None = None,
+) -> RagasLLMConfig:
+    """Resolve judge LLM config from args/env with safe fallbacks.
+
+    Explicit arguments win over ``RAGAS_LLM_*`` environment variables, which
+    win over ``settings`` defaults. For ``openai_compatible``/``nusagate``,
+    ``RAGAS_LLM_API_KEY`` falls back to ``NUSAGATE_API_KEY``.
+    """
+    raw_provider = (
+        provider
+        if provider is not None
+        else os.getenv("RAGAS_LLM_PROVIDER")
+        or settings.ragas_llm_provider
+    )
+    normalized = normalize_llm_provider(raw_provider)
+
+    if normalized == "gemini":
+        key = str(
+            api_key
+            if api_key is not None
+            else settings.gemini_api_key or os.getenv("GEMINI_API_KEY", "")
+        )
+        if not key:
+            raise RuntimeError(
+                "GEMINI_API_KEY is not configured. Set it in .env or the environment."
+            )
+        model = str(
+            llm_model
+            or os.getenv("RAGAS_LLM_MODEL")
+            or settings.ragas_llm_model
+        )
+        return RagasLLMConfig(
+            provider="gemini",
+            base_url="",
+            api_key=key,
+            model=model,
+        )
+
+    # openai_compatible (e.g. NusaGate)
+    resolved_base_url = str(
+        base_url
+        if base_url is not None
+        else os.getenv("RAGAS_LLM_BASE_URL")
+        or settings.ragas_llm_base_url
+        or DEFAULT_NUSAGATE_BASE_URL
+    )
+    resolved_key = str(
+        api_key
+        if api_key is not None
+        else settings.ragas_llm_api_key
+        or os.getenv("RAGAS_LLM_API_KEY")
+        or os.getenv("NUSAGATE_API_KEY", "")
+    )
+    if not resolved_key:
+        raise RuntimeError(
+            "RAGAS_LLM_API_KEY (or NUSAGATE_API_KEY) is not configured "
+            "for RAGAS_LLM_PROVIDER=openai_compatible."
+        )
+    resolved_model = str(
+        llm_model
+        or os.getenv("RAGAS_LLM_MODEL")
+        or settings.ragas_llm_model
+        or DEFAULT_NUSAGATE_MODEL
+    )
+    return RagasLLMConfig(
+        provider="openai_compatible",
+        base_url=resolved_base_url,
+        api_key=resolved_key,
+        model=resolved_model,
+    )
+
+
 def build_ragas_metrics(
     *,
     api_key: str | None = None,
     llm_model: str | None = None,
     embedding_model: str | None = None,
+    llm_provider: str | None = None,
+    llm_base_url: str | None = None,
 ) -> RagasMetricSet:
-    """Create modern RAGAS metrics backed by Google Gemini (genai SDK)."""
+    """Create modern RAGAS metrics.
+
+    Embeddings always use Google Gemini (``GEMINI_API_KEY`` +
+    ``RAGAS_EMBEDDING_MODEL``). The judge LLM uses Gemini by default, or an
+    OpenAI-compatible endpoint when ``RAGAS_LLM_PROVIDER`` is set to
+    ``openai_compatible``/``nusagate``.
+    """
     check_ragas_api()
 
-    key = str(api_key if api_key is not None else settings.gemini_api_key)
-    if not key:
+    gemini_key = str(settings.gemini_api_key or os.getenv("GEMINI_API_KEY", ""))
+    if not gemini_key:
         raise RuntimeError(
             "GEMINI_API_KEY is not configured. Set it in .env or the environment."
         )
-    model_name = str(llm_model or settings.ragas_llm_model)
     embed_name = str(embedding_model or settings.ragas_embedding_model)
+
+    llm_config = resolve_llm_config(
+        provider=llm_provider,
+        base_url=llm_base_url,
+        api_key=api_key,
+        llm_model=llm_model,
+    )
 
     from google import genai
     from ragas.embeddings import GoogleEmbeddings
@@ -351,9 +479,29 @@ def build_ragas_metrics(
         Faithfulness,
     )
 
-    client = genai.Client(api_key=key)
-    llm = llm_factory(model_name, provider="google", client=client)
-    embeddings = GoogleEmbeddings(client=client, model=embed_name)
+    gemini_client = genai.Client(api_key=gemini_key)
+    embeddings = GoogleEmbeddings(client=gemini_client, model=embed_name)
+
+    if llm_config.provider == "gemini":
+        llm = llm_factory(
+            llm_config.model,
+            provider="google",
+            client=gemini_client,
+        )
+    else:
+        from openai import AsyncOpenAI
+
+        llm_client = AsyncOpenAI(
+            api_key=llm_config.api_key,
+            base_url=llm_config.base_url,
+            timeout=llm_config.timeout,
+            max_retries=0,  # retries handled by RetryConfig in run_ragas.py
+        )
+        llm = llm_factory(
+            llm_config.model,
+            provider="openai",
+            client=llm_client,
+        )
 
     return RagasMetricSet(
         faithfulness=Faithfulness(llm=llm),
@@ -395,14 +543,28 @@ def _iter_exception_chain(exc: BaseException) -> list[BaseException]:
 
 
 def is_transient_error(exc: BaseException) -> bool:
-    """Return True for transient judge errors (503 UNAVAILABLE, 429, etc.).
+    """Return True for transient judge errors (503 UNAVAILABLE, 429, timeout, etc.).
 
-    Detection is based on structured ``status_code``/``code`` attributes or
-    explicit Gemini error markers (e.g. ``503 UNAVAILABLE``,
-    ``429 RESOURCE_EXHAUSTED``) so unrelated messages like
-    ``RuntimeError("judge unavailable")`` do not trigger retries.
+    Detection is based on structured ``status_code``/``code`` attributes,
+    OpenAI-compatible timeout/connection errors, explicit Gemini error markers
+    (e.g. ``503 UNAVAILABLE``, ``429 RESOURCE_EXHAUSTED``), and
+    ``InstructorRetryException`` after instructor exhausts its retries. Plain
+    ``RuntimeError("judge unavailable")`` is not treated as transient.
     """
     for item in _iter_exception_chain(exc):
+        class_name = type(item).__name__
+        if class_name in {
+            "InstructorRetryException",
+            "APITimeoutError",
+            "APIConnectionError",
+            "TimeoutError",
+            "TimeoutException",
+            "ConnectError",
+            "ReadTimeout",
+            "ConnectTimeout",
+        }:
+            return True
+
         status = getattr(item, "status_code", None)
         if status is None:
             status = getattr(item, "code", None)
@@ -557,14 +719,22 @@ async def _score_normal_rows_async(
     metrics: RagasMetricSet,
     max_workers: int,
     retry_config: RetryConfig | None = None,
+    progress: Callable[[int, int, dict[str, Any]], None] | None = None,
 ) -> list[dict[str, Any]]:
     semaphore = asyncio.Semaphore(max(1, int(max_workers)))
+    total = len(records)
+    completed = 0
 
     async def worker(record: dict[str, Any]) -> dict[str, Any]:
+        nonlocal completed
         async with semaphore:
-            return await score_normal_record_async(
+            row = await score_normal_record_async(
                 record, metrics, retry_config=retry_config
             )
+        completed += 1
+        if progress is not None:
+            progress(completed, total, row)
+        return row
 
     return list(await asyncio.gather(*(worker(r) for r in records)))
 
@@ -576,6 +746,7 @@ def evaluate_normal_rows(
     limit: int | None = None,
     max_workers: int = DEFAULT_MAX_WORKERS,
     retry_config: RetryConfig | None = None,
+    progress: Callable[[int, int, dict[str, Any]], None] | None = None,
 ) -> list[dict[str, Any]]:
     """Score the (optionally limited) normal rows with RAGAS metrics."""
     selected = list(records[:limit]) if limit is not None else list(records)
@@ -587,6 +758,7 @@ def evaluate_normal_rows(
             metrics,
             max_workers=max_workers,
             retry_config=retry_config,
+            progress=progress,
         )
     )
 
@@ -820,12 +992,20 @@ def process_scenario(
     if normal_records:
         if metrics is None:
             metrics = build_ragas_metrics()
+
+        def _log_progress(done: int, total: int, row: dict[str, Any]) -> None:
+            print(
+                f"[{scenario}] {done}/{total} done ({row.get('id', '?')})",
+                flush=True,
+            )
+
         normal_rows = evaluate_normal_rows(
             normal_records,
             metrics,
             limit=limit,
             max_workers=max_workers,
             retry_config=retry_config,
+            progress=_log_progress,
         )
         print(
             f"[{scenario}] normal rows scored with RAGAS: {len(normal_rows)} "
@@ -972,6 +1152,23 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     version = check_ragas_api()
     print(f"Using ragas {version} (modern collections' InstructorLLM API)")
+
+    try:
+        llm_config = resolve_llm_config()
+    except RuntimeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    if llm_config.provider == "gemini":
+        print(
+            f"RAGAS judge: provider=gemini model={llm_config.model}; "
+            f"embeddings=Google {settings.ragas_embedding_model}"
+        )
+    else:
+        print(
+            f"RAGAS judge: provider=openai_compatible base_url={llm_config.base_url} "
+            f"model={llm_config.model}; embeddings=Google {settings.ragas_embedding_model}"
+        )
 
     metrics: RagasMetricSet | None = None
     for input_path in input_files:

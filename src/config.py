@@ -48,6 +48,8 @@ _SECRET_KEYS = (
     "OPENAI_API_KEY",
     "GEMINI_API_KEY",
     "OPENAI_BASE_URL",
+    "RAGAS_LLM_API_KEY",
+    "NUSAGATE_API_KEY",
 )
 
 
@@ -114,6 +116,9 @@ class Settings:
 
     # Evaluation 
     gemini_api_key: str
+    ragas_llm_provider: str
+    ragas_llm_base_url: str
+    ragas_llm_api_key: str
     ragas_llm_model: str
     ragas_embedding_model: str
 
@@ -153,6 +158,11 @@ def load_settings() -> Settings:
         ),
         wiki_request_delay_sec=_env_float("WIKI_REQUEST_DELAY_SEC", 0.5),
         gemini_api_key=_env_str("GEMINI_API_KEY", ""),
+        ragas_llm_provider=_env_str("RAGAS_LLM_PROVIDER", "gemini"),
+        ragas_llm_base_url=_env_str("RAGAS_LLM_BASE_URL", ""),
+        ragas_llm_api_key=_env_str(
+            "RAGAS_LLM_API_KEY", _env_str("NUSAGATE_API_KEY", "")
+        ),
         ragas_llm_model=_env_str("RAGAS_LLM_MODEL", "gemini-3.8-flash"),
         ragas_embedding_model=_env_str(
             "RAGAS_EMBEDDING_MODEL", "gemini-embedding-001"

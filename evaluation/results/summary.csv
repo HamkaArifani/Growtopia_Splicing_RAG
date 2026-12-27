@@ -1,0 +1,10 @@
+scenario,chunking,retrieval_mode,faithfulness,response_relevancy,context_precision,context_recall,factual_correctness,normal_fallback_rate,data_override_pass_rate,non_splicable_pass_rate,safety_overall_pass_rate,avg_latency_ms
+fixed_128_25__dense,fixed_128_25,dense,0.65,0.5368,0.5417,0.6,0.55,0.4,1.0,1.0,1.0,988.11
+fixed_128_25__hybrid,fixed_128_25,hybrid,1.0,0.8815,0.975,1.0,1.0,0.0,1.0,1.0,1.0,893.71
+fixed_128_25__sparse,fixed_128_25,sparse,1.0,0.8817,0.95,1.0,1.0,0.0,1.0,1.0,1.0,861.78
+fixed_256_100__dense,fixed_256_100,dense,0.9,0.6508,0.6,0.7,0.7,0.3,1.0,1.0,1.0,1012.82
+fixed_256_100__hybrid,fixed_256_100,hybrid,1.0,0.8807,0.975,1.0,1.0,0.0,1.0,1.0,1.0,1022.78
+fixed_256_100__sparse,fixed_256_100,sparse,1.0,0.8808,0.95,1.0,1.0,0.0,1.0,1.0,1.0,852.69
+semantic__dense,semantic,dense,0.9,0.5825,0.5833,0.7,0.65,0.35,1.0,1.0,1.0,1951.69
+semantic__hybrid,semantic,hybrid,0.95,0.8364,0.9417,1.0,0.95,0.05,1.0,1.0,1.0,1930.5
+semantic__sparse,semantic,sparse,0.95,0.8375,0.9417,1.0,0.95,0.05,1.0,1.0,1.0,2217.92

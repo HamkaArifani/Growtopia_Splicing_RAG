@@ -10,11 +10,14 @@ import pytest
 from evaluation.run_ragas import (
     RAGAS_METRIC_COLUMNS,
     RetryConfig,
+    build_ragas_metrics,
     build_summary_row,
     evaluate_normal_rows,
     is_transient_error,
+    normalize_llm_provider,
     process_scenario,
     rebuild_summary,
+    resolve_llm_config,
     score_data_override,
     score_non_splicable,
     score_safety_records,
@@ -565,3 +568,195 @@ def test_build_summary_row_handles_missing_safety_subset() -> None:
     assert row["non_splicable_pass_rate"] == pytest.approx(1.0)
     assert row["safety_overall_pass_rate"] == pytest.approx(1.0)
     assert row["avg_latency_ms"] == pytest.approx(20.0)
+
+
+# ---------------------------------------------------------------------------
+# Judge LLM provider configuration (Gemini vs OpenAI-compatible/NusaGate)
+# ---------------------------------------------------------------------------
+
+
+def test_normalize_llm_provider_accepts_aliases() -> None:
+    assert normalize_llm_provider("gemini") == "gemini"
+    assert normalize_llm_provider("google") == "gemini"
+    assert normalize_llm_provider("openai_compatible") == "openai_compatible"
+    assert normalize_llm_provider("openai-compatible") == "openai_compatible"
+    assert normalize_llm_provider("nusagate") == "openai_compatible"
+    assert normalize_llm_provider(None) == "gemini"
+
+
+def test_normalize_llm_provider_rejects_unknown() -> None:
+    with pytest.raises(RuntimeError, match="Unsupported RAGAS_LLM_PROVIDER"):
+        normalize_llm_provider("anthropic")
+
+
+def test_resolve_llm_config_nusagate(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("RAGAS_LLM_PROVIDER", raising=False)
+    monkeypatch.delenv("RAGAS_LLM_API_KEY", raising=False)
+    config = resolve_llm_config(
+        provider="nusagate",
+        base_url="https://api.nusagate.com/v1",
+        api_key="dummy-key",
+        llm_model="deepseek-v4.1-flash",
+    )
+    assert config.provider == "openai_compatible"
+    assert config.base_url == "https://api.nusagate.com/v1"
+    assert config.api_key == "dummy-key"
+    assert config.model == "deepseek-v4.1-flash"
+    assert config.timeout == 60.0
+
+
+def test_resolve_llm_config_reads_env_with_nusagate_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("RAGAS_LLM_PROVIDER", "openai_compatible")
+    monkeypatch.setenv("RAGAS_LLM_BASE_URL", "https://api.nusagate.com/v1")
+    monkeypatch.setenv("RAGAS_LLM_MODEL", "deepseek-v4.1-flash")
+    monkeypatch.delenv("RAGAS_LLM_API_KEY", raising=False)
+    monkeypatch.setenv("NUSAGATE_API_KEY", "fallback-key")
+
+    config = resolve_llm_config()
+    assert config.provider == "openai_compatible"
+    assert config.api_key == "fallback-key"
+    assert config.model == "deepseek-v4.1-flash"
+
+
+def test_resolve_llm_config_gemini_requires_gemini_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("RAGAS_LLM_PROVIDER", raising=False)
+    monkeypatch.setattr(
+        "evaluation.run_ragas.settings",
+        type(
+            "S",
+            (),
+            {
+                "ragas_llm_provider": "gemini",
+                "ragas_llm_base_url": "",
+                "ragas_llm_api_key": "",
+                "ragas_llm_model": "gemini-3.5-flash-lite",
+                "gemini_api_key": "",
+            },
+        )(),
+    )
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        resolve_llm_config(provider="gemini", api_key="")
+
+
+def test_build_ragas_metrics_openai_compatible_uses_async_openai_and_gemini_embeddings(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        "evaluation.run_ragas.settings",
+        type(
+            "SettingsStub",
+            (),
+            {
+                "gemini_api_key": "dummy-gemini-key",
+                "ragas_llm_provider": "gemini",
+                "ragas_llm_base_url": "",
+                "ragas_llm_api_key": "",
+                "ragas_llm_model": "gemini-3.5-flash-lite",
+                "ragas_embedding_model": "gemini-embedding-001",
+            },
+        )(),
+    )
+    metrics = build_ragas_metrics(
+        api_key="dummy-nusagate-key",
+        llm_model="deepseek-v4.1-flash",
+        llm_provider="nusagate",
+        llm_base_url="https://api.nusagate.com/v1",
+    )
+    llm = metrics.faithfulness.llm
+    assert llm.provider == "openai"
+    assert llm.model == "deepseek-v4.1-flash"
+    assert llm.is_async is True
+    underlying = llm.client.client
+    assert type(underlying).__name__ == "AsyncOpenAI"
+    assert str(underlying.base_url).rstrip("/") == "https://api.nusagate.com/v1"
+    assert underlying.timeout == 60.0
+    # Embeddings stay on Google Gemini.
+    assert type(metrics.answer_relevancy.embeddings).__name__ == "GoogleEmbeddings"
+    assert metrics.answer_relevancy.embeddings.model == "gemini-embedding-001"
+
+
+# ---------------------------------------------------------------------------
+# OpenAI-compatible transient errors + progress logging
+# ---------------------------------------------------------------------------
+
+
+def _http_request() -> Any:
+    import httpx
+
+    return httpx.Request("POST", "https://api.nusagate.com/v1/chat/completions")
+
+
+def test_is_transient_error_recognizes_openai_errors() -> None:
+    import httpx
+    import openai
+    from instructor.core.exceptions import InstructorRetryException
+
+    request = _http_request()
+    assert is_transient_error(
+        openai.RateLimitError(
+            "rate limit",
+            response=httpx.Response(429, request=request),
+            body=None,
+        )
+    )
+    assert is_transient_error(
+        openai.InternalServerError(
+            "server error",
+            response=httpx.Response(503, request=request),
+            body=None,
+        )
+    )
+    assert is_transient_error(openai.APITimeoutError(request=request))
+    assert is_transient_error(openai.APIConnectionError(request=request))
+    assert is_transient_error(
+        InstructorRetryException("retries exhausted", n_attempts=1, total_usage=0)
+    )
+    assert not is_transient_error(
+        openai.BadRequestError(
+            "bad request",
+            response=httpx.Response(400, request=request),
+            body=None,
+        )
+    )
+
+
+def test_progress_callback_logs_each_completed_row() -> None:
+    events: list[tuple[int, int, str]] = []
+
+    def progress(done: int, total: int, row: dict[str, Any]) -> None:
+        events.append((done, total, str(row.get("id"))))
+
+    records = [_normal_record(id="Q01"), _normal_record(id="Q02"), _normal_record(id="Q03")]
+    rows = evaluate_normal_rows(
+        records,
+        _FakeMetrics(value=0.5),
+        max_workers=1,
+        progress=progress,
+    )
+    assert len(rows) == 3
+    assert events == [(1, 3, "Q01"), (2, 3, "Q02"), (3, 3, "Q03")]
+
+
+def test_process_scenario_prints_progress_lines(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    input_path = tmp_path / "fixed_128_25__hybrid.json"
+    _write_scenario_input(input_path, "fixed_128_25__hybrid")
+    out_dir = tmp_path / "scores"
+    process_scenario(
+        input_path=input_path,
+        out_dir=out_dir,
+        limit=None,
+        max_workers=1,
+        skip_existing=False,
+        metrics=_FakeMetrics(value=0.9),
+    )
+    output = capsys.readouterr().out
+    assert "[fixed_128_25__hybrid] 1/2 done (Q01)" in output
+    assert "[fixed_128_25__hybrid] 2/2 done (Q02)" in output
