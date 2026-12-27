@@ -1,0 +1,1 @@
+Donation Box is a splicable solid donation box foreground block. To splice Donation Box, combine Display Box and Pastel Purple Block.

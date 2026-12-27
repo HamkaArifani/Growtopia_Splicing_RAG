@@ -1,0 +1,1 @@
+Polka Dot Block is a splicable solid foreground block. To splice Polka Dot Block, combine White Block and Orange Block.

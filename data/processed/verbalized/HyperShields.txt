@@ -1,0 +1,1 @@
+HyperShields is a splicable consumable item. To splice HyperShields, combine Starship Console Panel and Teeny Blocks.

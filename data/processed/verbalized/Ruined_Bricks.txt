@@ -1,0 +1,1 @@
+Ruined Bricks is a splicable solid foreground block. To splice Ruined Bricks, combine Mutated Seed and Sidewalk.

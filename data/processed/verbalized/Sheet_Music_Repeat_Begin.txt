@@ -1,0 +1,1 @@
+Sheet Music: Repeat Begin is a splicable sheet music background block. To splice Sheet Music: Repeat Begin, combine Sheet Music: Blank and Race Start Flag.

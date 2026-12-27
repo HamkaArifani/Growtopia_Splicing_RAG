@@ -1,0 +1,1 @@
+Winterfest Checkpoint is a splicable non-solid checkpoint foreground block. To splice Winterfest Checkpoint, combine Ice and Checkpoint.

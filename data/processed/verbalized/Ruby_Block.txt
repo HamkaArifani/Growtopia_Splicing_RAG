@@ -1,0 +1,1 @@
+Ruby Block is a splicable solid foreground block. To splice Ruby Block, combine Crystal Block and Dreamstone Block.

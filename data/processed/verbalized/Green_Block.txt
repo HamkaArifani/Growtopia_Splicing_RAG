@@ -1,0 +1,1 @@
+Green Block is a splicable solid foreground block. To splice Green Block, combine Bricks and Grass.

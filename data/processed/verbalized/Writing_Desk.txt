@@ -1,0 +1,1 @@
+Writing Desk is a splicable and farmable non-solid block. To splice Writing Desk, combine Pencil and Cutting Board.

@@ -1,0 +1,1 @@
+Adventure's End is a splicable non-solid foreground block. To splice Adventure's End, combine Adventure Checkpoint and Race End Flag.

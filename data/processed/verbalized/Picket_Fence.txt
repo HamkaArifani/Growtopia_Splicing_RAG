@@ -1,0 +1,1 @@
+Picket Fence is a splicable non-solid foreground block. To splice Picket Fence, combine White Block and Wooden Chair.

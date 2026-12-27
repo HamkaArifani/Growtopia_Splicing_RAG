@@ -1,0 +1,1 @@
+Display Block is a splicable foreground block. To splice Display Block, combine Display Box and Steel Block.

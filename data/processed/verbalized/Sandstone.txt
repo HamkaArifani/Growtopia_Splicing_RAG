@@ -1,0 +1,1 @@
+Sandstone is a splicable solid foreground block. To splice Sandstone, combine Cactus and Dirt.

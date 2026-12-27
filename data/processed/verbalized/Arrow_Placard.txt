@@ -1,0 +1,1 @@
+Arrow Placard is a splicable non-solid sign foreground block. To splice Arrow Placard, combine Big Old Sideways Arrow and Pointy Sign.

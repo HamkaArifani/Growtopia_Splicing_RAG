@@ -1,0 +1,1 @@
+Steam Gear is a splicable solid steam foreground block. To splice Steam Gear, combine Asteroid and Steam Tubes.

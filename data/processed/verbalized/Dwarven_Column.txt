@@ -1,0 +1,1 @@
+Dwarven Column is a splicable non-solid foreground block. To splice Dwarven Column, combine Magic Infused Stone and Rune Carved Stone Pillar.

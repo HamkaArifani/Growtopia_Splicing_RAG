@@ -1,0 +1,1 @@
+Cave Entrance is a splicable non-solid door foreground block. To splice Cave Entrance, combine Cliffside and The Darkness.

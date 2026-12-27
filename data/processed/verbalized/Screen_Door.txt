@@ -1,0 +1,1 @@
+Screen Door is a splicable non-solid door foreground block. To splice Screen Door, combine Door and Lattice Background.

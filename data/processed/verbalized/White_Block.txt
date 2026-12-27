@@ -1,0 +1,1 @@
+White Block is a splicable solid foreground block. To splice White Block, combine Bricks and Mushroom.

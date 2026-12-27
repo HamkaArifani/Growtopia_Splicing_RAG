@@ -1,0 +1,1 @@
+Pickaxe is a splicable hand item. To splice Pickaxe, combine Portcullis and Cave Background.

@@ -1,0 +1,1 @@
+Ancient Stone Gate is a splicable entrance foreground block. To splice Ancient Stone Gate, combine Portcullis and Sandstone Wall.

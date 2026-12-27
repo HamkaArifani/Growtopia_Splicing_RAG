@@ -1,0 +1,1 @@
+Bookcase is a splicable platform block. To splice Bookcase, combine Rainbow Block and Dresser.

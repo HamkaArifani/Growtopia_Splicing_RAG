@@ -1,0 +1,1 @@
+Heartcastle Gate is a splicable non-solid door foreground block. To splice Heartcastle Gate, combine Heartcastle Stone and Adventure Idol Gate.

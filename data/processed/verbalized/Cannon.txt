@@ -1,0 +1,1 @@
+Cannon is a splicable non-solid SFX foreground block. To splice Cannon, combine Fireplace and Black Block.

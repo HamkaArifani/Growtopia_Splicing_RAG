@@ -1,0 +1,1 @@
+Western Banner is a splicable non-solid sign foreground block. To splice Western Banner, combine Western Building and Sign.

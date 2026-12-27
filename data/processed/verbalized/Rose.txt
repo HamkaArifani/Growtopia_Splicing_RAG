@@ -1,0 +1,1 @@
+Rose is a splicable non-solid foreground block. To splice Rose, combine Grass and Lava.

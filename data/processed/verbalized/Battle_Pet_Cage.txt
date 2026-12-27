@@ -1,0 +1,1 @@
+Battle Pet Cage is a splicable non-solid foreground block. To splice Battle Pet Cage, combine Iron Bars and Steam Door.

@@ -1,0 +1,1 @@
+Hand Torch is a splicable hand item. To splice Hand Torch, combine Torch and Cave Dirt.

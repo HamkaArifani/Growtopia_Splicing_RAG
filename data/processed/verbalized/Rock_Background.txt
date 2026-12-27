@@ -1,0 +1,1 @@
+Rock Background is a splicable background block. To splice Rock Background, combine Rock and Door.

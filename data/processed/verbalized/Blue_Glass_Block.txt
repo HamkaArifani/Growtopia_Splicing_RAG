@@ -1,0 +1,1 @@
+Blue Glass Block is a splicable solid foreground block. To splice Blue Glass Block, combine Glass Block and Blue Block.

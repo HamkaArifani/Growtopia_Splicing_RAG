@@ -1,0 +1,1 @@
+Starship Deck Ladders is a splicable platform foreground block. To splice Starship Deck Ladders, combine Ladder and Starship Floor Tile.

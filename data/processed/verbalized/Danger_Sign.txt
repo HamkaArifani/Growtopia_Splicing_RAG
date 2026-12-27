@@ -1,0 +1,1 @@
+Danger Sign is a splicable non-solid sign foreground block. To splice Danger Sign, combine Pointy Sign and Lava.

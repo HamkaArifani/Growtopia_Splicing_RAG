@@ -1,0 +1,1 @@
+Daisy is a splicable non-solid foreground block. To splice Daisy, combine Grass and Dirt.

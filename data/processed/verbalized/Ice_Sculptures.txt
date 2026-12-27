@@ -1,0 +1,1 @@
+Ice Sculptures is a splicable non-solid foreground block. To splice Ice Sculptures, combine Ice and Glass Block.

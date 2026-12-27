@@ -1,0 +1,1 @@
+Number Block 0 is a splicable solid foreground block. To splice Number Block 0, combine Pastel Blue Block and Exclamation Sign.

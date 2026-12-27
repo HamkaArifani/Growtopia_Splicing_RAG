@@ -1,0 +1,1 @@
+Marble Block is a splicable and farmable solid foreground block. To splice Marble Block, combine Granite Block and Dreamstone Block.

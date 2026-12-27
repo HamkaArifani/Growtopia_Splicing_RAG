@@ -1,0 +1,1 @@
+Spatula is a splicable hand item. To splice Spatula, combine Stove and Picket Fence.

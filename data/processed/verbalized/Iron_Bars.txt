@@ -1,0 +1,1 @@
+Iron Bars is a splicable solid foreground block. To splice Iron Bars, combine Plumbing and Death Spikes.

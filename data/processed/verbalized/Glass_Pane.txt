@@ -1,0 +1,1 @@
+Glass Pane is a splicable background block. To splice Glass Pane, combine Lava and Rock.

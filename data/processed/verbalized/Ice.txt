@@ -1,0 +1,1 @@
+Ice is a splicable solid slippery foreground block. To splice Ice, combine Glass Pane and Cloudstone Block.

@@ -1,0 +1,1 @@
+Surg-E is a splicable non-solid foreground block. To splice Surg-E, combine Puzzle Brick and Hospital Bed.

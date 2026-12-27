@@ -1,0 +1,1 @@
+Blue Mailbox is a splicable solid mailbox foreground block. To splice Blue Mailbox, combine Mailbox and Blue Block.

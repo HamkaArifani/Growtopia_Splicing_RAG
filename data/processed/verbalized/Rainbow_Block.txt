@@ -1,0 +1,1 @@
+Rainbow Block is a splicable solid foreground block. To splice Rainbow Block, combine Purple Block and Orange Block.

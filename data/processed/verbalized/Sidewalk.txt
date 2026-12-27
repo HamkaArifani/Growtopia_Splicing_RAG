@@ -1,0 +1,1 @@
+Sidewalk is a splicable solid foreground block. To splice Sidewalk, combine Red Bricks and Grey Block.

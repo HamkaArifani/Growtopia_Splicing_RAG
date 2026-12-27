@@ -1,0 +1,1 @@
+Igneous Rock is a splicable foreground block. To splice Igneous Rock, combine Ocean Rock and Swiss Cheese Block.

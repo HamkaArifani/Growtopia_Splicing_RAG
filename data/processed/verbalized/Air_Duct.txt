@@ -1,0 +1,1 @@
+Air Duct is a splicable and farmable background block. To splice Air Duct, combine Dark Grey Block and Grey Block.

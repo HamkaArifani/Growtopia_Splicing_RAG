@@ -1,0 +1,1 @@
+Giant Candle is a splicable non-solid foreground block. To splice Giant Candle, combine Climbing Vine and Torch.

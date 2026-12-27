@@ -1,0 +1,1 @@
+The Adventure Begins is a splicable non-solid foreground block. To splice The Adventure Begins, combine Adventure Checkpoint and Race Start Flag.

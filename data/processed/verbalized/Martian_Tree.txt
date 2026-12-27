@@ -1,0 +1,1 @@
+Martian Tree is a splicable non-solid foreground block. To splice Martian Tree, combine Martian Soil and Mars Rock.

@@ -1,0 +1,1 @@
+Emerald Block is a splicable solid foreground block. To splice Emerald Block, combine Crystal Block and Acid.

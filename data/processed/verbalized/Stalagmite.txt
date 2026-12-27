@@ -1,0 +1,1 @@
+Stalagmite is a splicable deadly solid foreground block. To splice Stalagmite, combine Cave Dirt and Death Spikes.

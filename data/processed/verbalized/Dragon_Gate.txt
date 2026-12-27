@@ -1,0 +1,1 @@
+Dragon Gate is a splicable toggleable foreground block. To splice Dragon Gate, combine Portcullis and Venus Guytrap.

@@ -1,0 +1,1 @@
+Black Block is a splicable solid foreground block. To splice Black Block, combine Bricks and Cave Background.

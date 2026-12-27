@@ -1,0 +1,1 @@
+Fireplace is a splicable non-solid toggleable animated foreground block. To splice Fireplace, combine Evil Bricks and Golden Block.

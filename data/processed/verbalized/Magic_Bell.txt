@@ -1,0 +1,1 @@
+Magic Bell is a splicable non-solid farmable foreground block. To splice Magic Bell, combine Magic Egg and Victrola.

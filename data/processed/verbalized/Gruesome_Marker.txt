@@ -1,0 +1,1 @@
+Gruesome Marker is a splicable non-solid marker foreground block. To splice Gruesome Marker, combine Path Marker and Mutated Seed.

@@ -1,0 +1,1 @@
+Disco Ball is a splicable non-solid toggleable animated foreground block. To splice Disco Ball, combine Boombox and Window.

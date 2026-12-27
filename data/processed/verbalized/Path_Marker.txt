@@ -1,0 +1,1 @@
+Path Marker is a splicable non-solid foreground block. To splice Path Marker, combine Rustic Fence and Exclamation Sign.

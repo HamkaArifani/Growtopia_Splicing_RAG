@@ -1,0 +1,1 @@
+Wooden Platform is a splicable foreground platform block. To splice Wooden Platform, combine Grass and Wood Block.

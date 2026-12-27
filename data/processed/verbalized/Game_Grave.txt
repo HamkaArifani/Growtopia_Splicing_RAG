@@ -1,0 +1,1 @@
+Game Grave is a splicable non-solid checkpoint foreground block. To splice Game Grave, combine Tombstone and Game Block.

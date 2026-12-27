@@ -1,0 +1,1 @@
+Guestbook is a splicable non-solid bulletin board foreground block. To splice Guestbook, combine Bookcase and Shop Sign.

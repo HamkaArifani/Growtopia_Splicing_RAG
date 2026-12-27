@@ -1,0 +1,1 @@
+Steam Bellows is a splicable solid steam foreground block. To splice Steam Bellows, combine Leaf Block and Filigreed Jade Block.

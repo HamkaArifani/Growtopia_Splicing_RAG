@@ -1,0 +1,1 @@
+Ancient Block is a splicable solid foreground block. To splice Ancient Block, combine Mini Blocks and Ancient Stone Gate.

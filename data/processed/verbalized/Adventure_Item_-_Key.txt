@@ -1,0 +1,1 @@
+Adventure Item - Key is a splicable non-solid adventure item foreground block. To splice Adventure Item - Key, combine Wall Like An Egyptian and Jail Door.

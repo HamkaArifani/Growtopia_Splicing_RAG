@@ -1,0 +1,1 @@
+Refrigerator is a splicable chest foreground block. To splice Refrigerator, combine Ice and Treasure Chest.

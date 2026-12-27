@@ -1,0 +1,1 @@
+Neon Lights is a splicable background block. To splice Neon Lights, combine Purple Block and Glass Block.

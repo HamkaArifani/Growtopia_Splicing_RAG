@@ -1,0 +1,1 @@
+Movie Camera is a splicable non-solid foreground block. To splice Movie Camera, combine Porthole and Space Connector.

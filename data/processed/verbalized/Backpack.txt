@@ -1,0 +1,1 @@
+Backpack is a splicable back item. To splice Backpack, combine Super Crate Box and Bed.

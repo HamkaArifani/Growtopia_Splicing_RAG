@@ -1,0 +1,1 @@
+Starship Console Panel is a splicable non-solid foreground block. To splice Starship Console Panel, combine Science Station and Starship Wall.

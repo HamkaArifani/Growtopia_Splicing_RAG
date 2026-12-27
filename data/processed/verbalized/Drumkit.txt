@@ -1,0 +1,1 @@
+Drumkit is a splicable non-solid SFX foreground block. To splice Drumkit, combine Toxic Waste Barrel and Sheet Music: Drums.

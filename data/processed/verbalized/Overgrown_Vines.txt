@@ -1,0 +1,1 @@
+Overgrown Vines is a splicable non-solid foreground block. To splice Overgrown Vines, combine Dark Green Block and Climbing Vine.

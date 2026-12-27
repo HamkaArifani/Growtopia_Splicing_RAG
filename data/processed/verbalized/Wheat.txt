@@ -1,0 +1,1 @@
+Wheat is a splicable non-solid foreground block. To splice Wheat, combine Grass and Sand.

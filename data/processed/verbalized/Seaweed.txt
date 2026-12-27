@@ -1,0 +1,1 @@
+Seaweed is a splicable non-solid foreground block. To splice Seaweed, combine Bush and Water Bucket.

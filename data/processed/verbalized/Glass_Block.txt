@@ -1,0 +1,1 @@
+Glass Block is a splicable solid foreground block. To splice Glass Block, combine Aqua Block and Glass Pane.

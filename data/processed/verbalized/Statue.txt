@@ -1,0 +1,1 @@
+Statue is a splicable solid foreground block. To splice Statue, combine Ancient Block and Tangram Block.

@@ -1,0 +1,1 @@
+Jail Door is a splicable foreground entrance block. To splice Jail Door, combine Portcullis and Iron Bars.

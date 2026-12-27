@@ -1,0 +1,1 @@
+Phone Booth is a splicable non-solid foreground block. To splice Phone Booth, combine Password Door and Amber Glass.

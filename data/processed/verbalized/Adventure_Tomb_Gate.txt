@@ -1,0 +1,1 @@
+Adventure Tomb Gate is a splicable toggleable foreground block. To splice Adventure Tomb Gate, combine Portcullis and Ruined Sign.

@@ -1,0 +1,1 @@
+Plumbing is a splicable solid foreground block. To splice Plumbing, combine Bathtub and Green Block.

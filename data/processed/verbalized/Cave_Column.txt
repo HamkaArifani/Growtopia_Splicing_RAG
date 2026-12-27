@@ -1,0 +1,1 @@
+Cave Column is a splicable non-solid foreground block. To splice Cave Column, combine Dark Cave Background and Cave Dirt.

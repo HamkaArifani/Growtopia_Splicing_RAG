@@ -1,0 +1,1 @@
+Scoreboard is a splicable non-solid foreground block. To splice Scoreboard, combine Table Lamp and Bulletin Board.

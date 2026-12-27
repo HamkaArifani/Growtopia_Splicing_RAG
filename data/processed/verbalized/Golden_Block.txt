@@ -1,0 +1,1 @@
+Golden Block is a splicable solid foreground block. To splice Golden Block, combine Yellow Block and Steel Block.

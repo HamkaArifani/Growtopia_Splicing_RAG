@@ -1,0 +1,1 @@
+Science Station is a splicable non-solid provider foreground block. To splice Science Station, combine Toxic Waste Barrel and Military Radio.

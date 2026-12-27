@@ -1,0 +1,1 @@
+Cliffside is a splicable background block. To splice Cliffside, combine Rock Background and Boulder.

@@ -1,0 +1,1 @@
+Festivus Pole is a splicable non-solid foreground block. To splice Festivus Pole, combine Checkpoint and Wooden Platform.

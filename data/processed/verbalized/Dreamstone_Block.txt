@@ -1,0 +1,1 @@
+Dreamstone Block is a splicable solid foreground block. To splice Dreamstone Block, combine Bed and Orange Block.

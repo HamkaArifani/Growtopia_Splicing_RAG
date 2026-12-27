@@ -1,0 +1,1 @@
+Adventure Rope Piton is a splicable non-solid foreground block. To splice Adventure Rope Piton, combine Adventure Item - Rope and Climbing Wall.

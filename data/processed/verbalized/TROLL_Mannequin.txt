@@ -1,0 +1,1 @@
+TROLL Mannequin is a splicable non-solid mannequin foreground block. To splice TROLL Mannequin, combine Danger Sign and Mannequin.

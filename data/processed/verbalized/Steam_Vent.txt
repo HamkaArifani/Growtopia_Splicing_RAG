@@ -1,0 +1,1 @@
+Steam Vent is a splicable non-solid lava pain steam foreground block. To splice Steam Vent, combine Steam Tubes and Air Conditioner.

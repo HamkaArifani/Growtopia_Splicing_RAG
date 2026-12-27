@@ -1,0 +1,1 @@
+Heartcastle Turret is a splicable non-solid foreground block. To splice Heartcastle Turret, combine Heartcastle Stone and Heartcastle Stone Background.

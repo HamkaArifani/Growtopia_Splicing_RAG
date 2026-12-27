@@ -1,0 +1,1 @@
+Cloudstone Block is a splicable solid foreground block. To splice Cloudstone Block, combine Aqua Block and Dreamstone Block.

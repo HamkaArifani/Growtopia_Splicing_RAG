@@ -1,0 +1,1 @@
+Jungle Pillar is a splicable solid foreground block. To splice Jungle Pillar, combine Pillar and Ancient Block.

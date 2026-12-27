@@ -1,0 +1,1 @@
+Barn Door is a splicable non-solid door foreground block. To splice Barn Door, combine Door and Barn Block.

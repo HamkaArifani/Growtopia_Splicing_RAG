@@ -1,0 +1,1 @@
+Sunken Anchor is a splicable non-solid foreground block. To splice Sunken Anchor, combine Steel Girder and Deep Rock.

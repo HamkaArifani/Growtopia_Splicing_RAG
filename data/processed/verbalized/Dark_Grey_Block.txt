@@ -1,0 +1,1 @@
+Dark Grey Block is a splicable solid foreground block. To splice Dark Grey Block, combine Grimstone and Grey Block.

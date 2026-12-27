@@ -1,0 +1,1 @@
+Cow Cube is a splicable solid animated foreground block. To splice Cow Cube, combine Cow and Barn Door.

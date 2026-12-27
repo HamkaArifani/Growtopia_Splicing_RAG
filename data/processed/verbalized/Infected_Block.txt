@@ -1,0 +1,1 @@
+Infected Block is a splicable solid foreground block. To splice Infected Block, combine Mutated Seed and Starseed.

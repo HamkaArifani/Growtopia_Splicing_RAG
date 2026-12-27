@@ -1,0 +1,1 @@
+Music Box is a splicable non-solid toggleable animated foreground block. To splice Music Box, combine Rubber Ducky and Olde Timey Radio.

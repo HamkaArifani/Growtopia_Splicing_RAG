@@ -1,0 +1,1 @@
+Clouds is a splicable solid foreground block. To splice Clouds, combine Cloudstone Block and Glass Block.

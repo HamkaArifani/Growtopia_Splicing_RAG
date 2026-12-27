@@ -1,0 +1,1 @@
+Game Goal is a splicable non-solid foreground block. To splice Game Goal, combine Game Block and Race End Flag.

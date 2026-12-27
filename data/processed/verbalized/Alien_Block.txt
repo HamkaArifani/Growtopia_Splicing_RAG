@@ -1,0 +1,1 @@
+Alien Block is a splicable solid foreground block. To splice Alien Block, combine Starseed and Dark Green Block.

@@ -1,0 +1,1 @@
+Steam Valve is a splicable solid steam foreground block. To splice Steam Valve, combine Big Old Sideways Arrow and Display Block.

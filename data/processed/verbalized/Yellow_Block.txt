@@ -1,0 +1,1 @@
+Yellow Block is a splicable solid foreground block. To splice Yellow Block, combine Bricks and Daisy.

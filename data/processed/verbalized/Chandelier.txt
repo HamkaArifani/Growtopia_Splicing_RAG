@@ -1,0 +1,1 @@
+Chandelier is a splicable and farmable non-solid animated foreground block. To splice Chandelier, combine Golden Block and Fireplace.

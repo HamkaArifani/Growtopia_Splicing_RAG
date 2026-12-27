@@ -1,0 +1,1 @@
+Stone Wall is a splicable solid foreground block. To splice Stone Wall, combine Grey Block and Rock.

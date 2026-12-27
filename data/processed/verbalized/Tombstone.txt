@@ -1,0 +1,1 @@
+Tombstone is a splicable non-solid foreground sign block. To splice Tombstone, combine Skeleton and Granite Block.

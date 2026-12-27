@@ -1,0 +1,1 @@
+Steam Organ is a splicable solid steam foreground block. To splice Steam Organ, combine Drumkit and Steam Tubes.

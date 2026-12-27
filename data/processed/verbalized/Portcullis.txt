@@ -1,0 +1,1 @@
+Portcullis is a splicable entrance foreground block. To splice Portcullis, combine Dungeon Door and Death Spikes.

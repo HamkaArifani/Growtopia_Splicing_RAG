@@ -1,0 +1,1 @@
+Cutting Board is a splicable non-solid foreground block. To splice Cutting Board, combine Wooden Table and Diving Board.

@@ -1,0 +1,1 @@
+Street Sign is a splicable non-solid sign foreground block. To splice Street Sign, combine Pointy Sign and Sidewalk.

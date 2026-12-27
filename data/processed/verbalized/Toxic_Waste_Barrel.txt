@@ -1,0 +1,1 @@
+Toxic Waste Barrel is a splicable solid foreground block. To splice Toxic Waste Barrel, combine Barrel and Acid.

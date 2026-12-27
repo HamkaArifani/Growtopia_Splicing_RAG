@@ -1,0 +1,1 @@
+Bed is a splicable non-solid bed foreground block. To splice Bed, combine Mushroom and Wooden Chair.

@@ -1,0 +1,1 @@
+Grass is a splicable non-solid foreground block. To splice Grass, combine Rock and Dirt.

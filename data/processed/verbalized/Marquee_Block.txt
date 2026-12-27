@@ -1,0 +1,1 @@
+Marquee Block is a splicable solid foreground block. To splice Marquee Block, combine Gem Sign and Neon Lights.

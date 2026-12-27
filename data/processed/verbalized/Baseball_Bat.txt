@@ -1,0 +1,1 @@
+Baseball Bat is a splicable hand item. To splice Baseball Bat, combine House Entrance and Sign.

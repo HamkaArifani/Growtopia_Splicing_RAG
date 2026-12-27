@@ -1,0 +1,1 @@
+Fire Escape is a splicable platform foreground block. To splice Fire Escape, combine Steel Girder and Ladder.

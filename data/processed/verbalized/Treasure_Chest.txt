@@ -1,0 +1,1 @@
+Treasure Chest is a splicable chest foreground block. To splice Treasure Chest, combine Golden Block and Dresser.

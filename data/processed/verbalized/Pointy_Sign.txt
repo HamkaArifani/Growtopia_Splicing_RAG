@@ -1,0 +1,1 @@
+Pointy Sign is a splicable non-solid sign foreground block. To splice Pointy Sign, combine Door and Sign.

@@ -1,0 +1,1 @@
+Barn Block is a splicable solid foreground block. To splice Barn Block, combine Super Crate Box and Red Block.

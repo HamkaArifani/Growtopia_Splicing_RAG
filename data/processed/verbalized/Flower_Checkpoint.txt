@@ -1,0 +1,1 @@
+Flower Checkpoint is a splicable non-solid checkpoint foreground block. To splice Flower Checkpoint, combine Checkpoint and Flowery Wallpaper.

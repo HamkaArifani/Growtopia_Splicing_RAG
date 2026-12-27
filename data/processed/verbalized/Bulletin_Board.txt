@@ -1,0 +1,1 @@
+Bulletin Board is a splicable non-solid block. To splice Bulletin Board, combine Chalkboard and Lattice Background.

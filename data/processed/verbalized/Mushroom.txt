@@ -1,0 +1,1 @@
+Mushroom is a splicable solid trampoline foreground block. To splice Mushroom, combine Cave Background and Grass.

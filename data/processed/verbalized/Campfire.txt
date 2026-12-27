@@ -1,0 +1,1 @@
+Campfire is a splicable non-solid toggleable animated foreground block. To splice Campfire, combine Cactus and Fireplace.

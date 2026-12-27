@@ -1,0 +1,1 @@
+Mystery Door is a splicable non-solid door foreground block. To splice Mystery Door, combine Roshambo Block and Saloon Doors.

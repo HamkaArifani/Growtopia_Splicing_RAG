@@ -1,0 +1,1 @@
+Exclamation Sign is a splicable non-solid sign foreground block. To splice Exclamation Sign, combine Barn Block and Martian Tree.

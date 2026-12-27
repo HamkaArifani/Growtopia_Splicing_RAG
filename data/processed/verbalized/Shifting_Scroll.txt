@@ -1,0 +1,1 @@
+Shifting Scroll is a splicable component. To splice Shifting Scroll, combine Starseed and Dirt.

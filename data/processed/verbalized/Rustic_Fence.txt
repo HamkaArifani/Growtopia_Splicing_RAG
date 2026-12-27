@@ -1,0 +1,1 @@
+Rustic Fence is a splicable non-solid foreground block. To splice Rustic Fence, combine Picket Fence and Crappy Sign.

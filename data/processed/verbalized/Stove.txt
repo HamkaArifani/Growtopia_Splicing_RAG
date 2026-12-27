@@ -1,0 +1,1 @@
+Stove is a splicable non-solid toggleable animated foreground block. To splice Stove, combine Lava Rock and High Tech Block.

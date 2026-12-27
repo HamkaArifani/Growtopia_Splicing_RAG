@@ -1,0 +1,1 @@
+Dwarven Wall is a splicable solid foreground block. To splice Dwarven Wall, combine Magic Infused Stone and Granite Block.

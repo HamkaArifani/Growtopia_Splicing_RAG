@@ -1,0 +1,1 @@
+Pencil is a splicable solid foreground block. To splice Pencil, combine Yellow Block and Wood Block.

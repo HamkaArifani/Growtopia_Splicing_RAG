@@ -1,0 +1,1 @@
+Amphora is a splicable non-solid foreground block. To splice Amphora, combine Barrel and Ancient Stone Gate.

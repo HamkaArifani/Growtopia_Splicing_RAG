@@ -1,0 +1,1 @@
+Tangram Block is a splicable solid foreground block. To splice Tangram Block, combine Checker Wallpaper and Grey Block.

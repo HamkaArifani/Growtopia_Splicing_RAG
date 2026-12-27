@@ -1,0 +1,1 @@
+Candy Cane Platform is a splicable platform foreground block. To splice Candy Cane Platform, combine Rock Platform and Sugar Cane.

@@ -1,0 +1,1 @@
+Skeleton is a splicable non-solid foreground block. To splice Skeleton, combine Grey Wallpaper and Ice.

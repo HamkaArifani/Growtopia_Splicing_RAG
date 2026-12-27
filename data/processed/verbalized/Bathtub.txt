@@ -1,0 +1,1 @@
+Bathtub is a splicable non-solid SFX foreground block. To splice Bathtub, combine Toilet and White Block.

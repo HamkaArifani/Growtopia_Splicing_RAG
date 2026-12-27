@@ -1,0 +1,1 @@
+Mailbox is a splicable non-solid mailbox foreground block. To splice Mailbox, combine Steel Block and Big Old Up Arrow.

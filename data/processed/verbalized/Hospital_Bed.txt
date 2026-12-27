@@ -1,0 +1,1 @@
+Hospital Bed is a splicable item. To splice Hospital Bed, combine Screen Door and Bed.

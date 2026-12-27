@@ -1,0 +1,1 @@
+Aqua Block is a splicable solid foreground block. To splice Aqua Block, combine Bricks and Glass Pane.

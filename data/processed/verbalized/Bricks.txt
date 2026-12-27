@@ -1,0 +1,1 @@
+Bricks is a splicable solid foreground block. To splice Bricks, combine Rock and Grass.

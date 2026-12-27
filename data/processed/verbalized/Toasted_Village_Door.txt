@@ -1,0 +1,1 @@
+Toasted Village Door is a splicable non-solid door foreground block. To splice Toasted Village Door, combine Barn Door and Pocket Lighter.

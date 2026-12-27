@@ -1,0 +1,1 @@
+Pysanka Block is a splicable solid foreground block. To splice Pysanka Block, combine Magic Egg and Ancient Block.

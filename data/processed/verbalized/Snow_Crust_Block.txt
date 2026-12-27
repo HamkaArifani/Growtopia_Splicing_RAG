@@ -1,0 +1,1 @@
+Snow Crust Block is a splicable non-solid foreground block. To splice Snow Crust Block, combine Snowy Rocks and Ice.

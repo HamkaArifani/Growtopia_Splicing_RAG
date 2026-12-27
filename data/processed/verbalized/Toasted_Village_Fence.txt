@@ -1,0 +1,1 @@
+Toasted Village Fence is a splicable non-solid foreground block. To splice Toasted Village Fence, combine Rustic Fence and Pocket Lighter.

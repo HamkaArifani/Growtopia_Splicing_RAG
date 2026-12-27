@@ -1,0 +1,1 @@
+Dice Block is a splicable solid foreground block. To splice Dice Block, combine Art Wall and Grey Block.

@@ -1,0 +1,1 @@
+Adventure Item - Rope is a splicable non-solid adventure item foreground block. To splice Adventure Item - Rope, combine Wall Like An Egyptian and Velvet Rope.

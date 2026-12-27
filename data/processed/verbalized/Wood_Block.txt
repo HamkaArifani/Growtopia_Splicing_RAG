@@ -1,0 +1,1 @@
+Wood Block is a splicable solid foreground block. To splice Wood Block, combine Dirt and Lava.

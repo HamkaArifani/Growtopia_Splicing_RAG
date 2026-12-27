@@ -1,0 +1,1 @@
+Garuda Temple Stone is a splicable solid foreground block. To splice Garuda Temple Stone, combine Stone Wall and Ancient Block.

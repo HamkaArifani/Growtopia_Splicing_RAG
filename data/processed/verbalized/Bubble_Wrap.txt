@@ -1,0 +1,1 @@
+Bubble Wrap is a splicable non-solid SFX background block. To splice Bubble Wrap, combine Blueberry and Glass Pane.

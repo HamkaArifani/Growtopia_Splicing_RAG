@@ -1,0 +1,1 @@
+Blue Block is a splicable solid foreground block. To splice Blue Block, combine Bricks and Blueberry.

@@ -1,0 +1,1 @@
+Red Block is a splicable solid foreground block. To splice Red Block, combine Bricks and Lava.

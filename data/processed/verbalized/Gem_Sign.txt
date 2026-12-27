@@ -1,0 +1,1 @@
+Gem Sign is a splicable non-solid sign foreground block. To splice Gem Sign, combine Street Sign and Yellow Block.

@@ -1,0 +1,1 @@
+Infected Door is a splicable non-solid door foreground block. To splice Infected Door, combine Mutated Seed and Saloon Doors.

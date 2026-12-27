@@ -1,0 +1,1 @@
+Cash Register is a splicable non-solid SFX foreground block. To splice Cash Register, combine Military Radio and Gargoyle.

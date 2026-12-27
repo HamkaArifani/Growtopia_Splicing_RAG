@@ -1,0 +1,1 @@
+Steel Block is a splicable solid foreground block. To splice Steel Block, combine Portcullis and Purple Block.

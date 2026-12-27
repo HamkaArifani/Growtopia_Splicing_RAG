@@ -1,0 +1,1 @@
+Traffic Barricade is a splicable non-solid animated foreground block. To splice Traffic Barricade, combine Ladder and Table Lamp.

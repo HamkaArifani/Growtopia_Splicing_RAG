@@ -1,0 +1,1 @@
+Steam Pipe is a splicable non-solid steam foreground block. To splice Steam Pipe, combine Copper Plumbing and Steam Tubes.

@@ -1,0 +1,1 @@
+Adventure Pedestal is a splicable non-solid foreground block. To splice Adventure Pedestal, combine Adventure Item - Golden Idol and Cave Platform.

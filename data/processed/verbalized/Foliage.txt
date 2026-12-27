@@ -1,0 +1,1 @@
+Foliage is a splicable non-solid foreground block. To splice Foliage, combine Bush and Hedge.

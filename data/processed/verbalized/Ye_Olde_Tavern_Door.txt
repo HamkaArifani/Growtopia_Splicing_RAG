@@ -1,0 +1,1 @@
+Ye Olde Tavern Door is a splicable non-solid door foreground block. To splice Ye Olde Tavern Door, combine Toasted Village Door and Green Block.

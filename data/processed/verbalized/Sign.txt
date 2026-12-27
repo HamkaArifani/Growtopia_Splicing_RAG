@@ -1,0 +1,1 @@
+Sign is a splicable non-solid sign foreground block. To splice Sign, combine Rock and Cave Background.

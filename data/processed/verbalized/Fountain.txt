@@ -1,0 +1,1 @@
+Fountain is a splicable non-solid toggleable foreground block. To splice Fountain, combine Gargoyle and Fire Hydrant.

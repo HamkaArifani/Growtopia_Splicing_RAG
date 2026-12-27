@@ -1,0 +1,1 @@
+Beanbag is a splicable non-solid seat foreground block. To splice Beanbag, combine Couch and Bubble Wrap.

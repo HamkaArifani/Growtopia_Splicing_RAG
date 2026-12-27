@@ -1,0 +1,1 @@
+Cardboard Egg is a splicable non-solid foreground block. To splice Cardboard Egg, combine Magic Egg and Igneous Rock.

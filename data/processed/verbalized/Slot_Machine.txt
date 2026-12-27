@@ -1,0 +1,1 @@
+Slot Machine is a splicable non-solid SFX foreground block. To splice Slot Machine, combine Roulette Wheel and Yellow Wallpaper.

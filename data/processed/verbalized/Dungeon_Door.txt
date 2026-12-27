@@ -1,0 +1,1 @@
+Dungeon Door is a splicable item. To splice Dungeon Door, combine Door and Window.

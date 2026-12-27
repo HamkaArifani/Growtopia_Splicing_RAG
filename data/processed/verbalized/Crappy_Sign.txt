@@ -1,0 +1,1 @@
+Crappy Sign is a splicable non-solid sign foreground block. To splice Crappy Sign, combine Door and Dirt.

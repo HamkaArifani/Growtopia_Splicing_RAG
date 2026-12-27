@@ -1,0 +1,1 @@
+Shop Sign is a splicable non-solid sign foreground block. To splice Shop Sign, combine Pastel Blue Block and Western Banner.

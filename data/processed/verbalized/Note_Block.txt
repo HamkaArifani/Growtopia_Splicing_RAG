@@ -1,0 +1,1 @@
+Note Block is a splicable toggleable animated foreground block. To splice Note Block, combine Olde Timey Radio and Blue Block.

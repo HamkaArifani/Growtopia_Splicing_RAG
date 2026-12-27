@@ -1,0 +1,1 @@
+Tenement Building is a splicable background block. To splice Tenement Building, combine Garbage and House Entrance.

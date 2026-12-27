@@ -1,0 +1,1 @@
+Magic Stones is a splicable hand item. To splice Magic Stones, combine Rune Stone and Rock.

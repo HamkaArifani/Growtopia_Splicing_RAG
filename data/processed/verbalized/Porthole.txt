@@ -1,0 +1,1 @@
+Porthole is a splicable background block. To splice Porthole, combine Space Connector and Window.

@@ -1,0 +1,1 @@
+Race End Flag is a splicable non-solid block. To splice Race End Flag, combine Race Start Flag and Checker Wallpaper.

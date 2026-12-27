@@ -1,0 +1,1 @@
+Climbing Vine is a splicable foreground platform block. To splice Climbing Vine, combine Foliage and Staircase.

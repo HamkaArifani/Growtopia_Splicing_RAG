@@ -1,0 +1,1 @@
+Rocket Thruster is a splicable solid lava pain foreground block. To splice Rocket Thruster, combine E-Z Cook Oven and Big Old Up Arrow.

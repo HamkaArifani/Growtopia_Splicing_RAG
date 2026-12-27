@@ -1,0 +1,1 @@
+Xenoid Block is a splicable solid foreground block. To splice Xenoid Block, combine Starseed and Dark Aqua Block.

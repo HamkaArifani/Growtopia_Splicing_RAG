@@ -1,0 +1,1 @@
+Candy Cane Block is a splicable solid foreground block. To splice Candy Cane Block, combine White Block and Red Wood Wall.

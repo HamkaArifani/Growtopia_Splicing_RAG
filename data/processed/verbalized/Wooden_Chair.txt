@@ -1,0 +1,1 @@
+Wooden Chair is a splicable non-solid seat foreground block. To splice Wooden Chair, combine Toilet and Wooden Platform.

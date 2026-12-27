@@ -1,0 +1,1 @@
+Puzzle Brick is a splicable solid foreground block. To splice Puzzle Brick, combine Outie Block and Evil Bricks.

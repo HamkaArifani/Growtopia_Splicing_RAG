@@ -1,0 +1,1 @@
+Cottage Doorway is a splicable non-solid door foreground block. To splice Cottage Doorway, combine Jail Door and Green Block.

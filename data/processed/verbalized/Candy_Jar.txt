@@ -1,0 +1,1 @@
+Candy Jar is a splicable non-solid foreground block. To splice Candy Jar, combine Glass Block and Sugar Cane.

@@ -1,0 +1,1 @@
+Space Helmet is a splicable hat item. To splice Space Helmet, combine Fishbowl and Checkpoint.

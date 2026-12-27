@@ -1,0 +1,1 @@
+Siberian Tiger Block is a splicable solid foreground block. To splice Siberian Tiger Block, combine Tiger Block and Snowy Rocks.

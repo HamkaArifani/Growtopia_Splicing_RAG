@@ -1,0 +1,1 @@
+Steam Door is a splicable toggleable steam foreground block. To splice Steam Door, combine Draped Filigreed Jade Block and Barn Door.

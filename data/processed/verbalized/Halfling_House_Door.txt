@@ -1,0 +1,1 @@
+Halfling House Door is a splicable non-solid door foreground block. To splice Halfling House Door, combine Magic Egg and Toasted Village Door.

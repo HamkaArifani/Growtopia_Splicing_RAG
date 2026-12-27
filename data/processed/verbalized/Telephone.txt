@@ -1,0 +1,1 @@
+Telephone is a splicable non-solid foreground block. To splice Telephone, combine Black Block and Music Box.

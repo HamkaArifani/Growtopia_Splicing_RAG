@@ -1,0 +1,1 @@
+Pillar is a splicable solid foreground block. To splice Pillar, combine Marble Block and Ancient Stone Gate.

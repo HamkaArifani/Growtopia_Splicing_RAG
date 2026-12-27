@@ -1,0 +1,1 @@
+Chemsynth Stirrer is a splicable consumable item. To splice Chemsynth Stirrer, combine Chemsynth Tank and Steam Revolver.

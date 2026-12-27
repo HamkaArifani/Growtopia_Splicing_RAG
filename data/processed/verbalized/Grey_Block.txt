@@ -1,0 +1,1 @@
+Grey Block is a splicable solid foreground block. To splice Grey Block, combine Bricks and Rock.

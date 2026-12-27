@@ -1,0 +1,1 @@
+Crowded Stadium is a splicable non-solid foreground block. To splice Crowded Stadium, combine Stadium and Pastel Orange Flower Block.

@@ -1,0 +1,1 @@
+Saloon Doors is a splicable non-solid door foreground block. To splice Saloon Doors, combine Western Building and Door.

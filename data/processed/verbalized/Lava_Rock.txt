@@ -1,0 +1,1 @@
+Lava Rock is a splicable and farmable solid foreground block. To splice Lava Rock, combine Cave Background and Lava.

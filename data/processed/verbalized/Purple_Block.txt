@@ -1,0 +1,1 @@
+Purple Block is a splicable solid foreground block. To splice Purple Block, combine Red Block and Blue Block.

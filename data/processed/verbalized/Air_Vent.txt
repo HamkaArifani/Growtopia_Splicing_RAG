@@ -1,0 +1,1 @@
+Air Vent is a splicable entrance foreground block. To splice Air Vent, combine Air Duct and Window.

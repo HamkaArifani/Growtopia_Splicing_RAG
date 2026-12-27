@@ -1,0 +1,1 @@
+Diving Board is a splicable trampoline platform foreground block. To splice Diving Board, combine Sandstone and Wooden Platform.

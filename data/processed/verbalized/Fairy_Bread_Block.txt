@@ -1,0 +1,1 @@
+Fairy Bread Block is a splicable non-solid checkpoint foreground block. To splice Fairy Bread Block, combine Rainbow Block and Wheat.

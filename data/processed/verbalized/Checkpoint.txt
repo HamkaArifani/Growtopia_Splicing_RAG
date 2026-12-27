@@ -1,0 +1,1 @@
+Checkpoint is a splicable non-solid checkpoint foreground block. To splice Checkpoint, combine Cloudstone Block and Bubble Wrap.

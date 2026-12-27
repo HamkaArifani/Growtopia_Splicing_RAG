@@ -1,0 +1,1 @@
+Compu Panel is a splicable solid foreground block. To splice Compu Panel, combine High Tech Block and Neon Lights.

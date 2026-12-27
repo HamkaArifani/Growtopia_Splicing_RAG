@@ -1,0 +1,1 @@
+Roshambo Block is a splicable solid foreground random block. To splice Roshambo Block, combine Boulder and Dice Block.

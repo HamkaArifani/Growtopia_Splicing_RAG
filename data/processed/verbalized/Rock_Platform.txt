@@ -1,0 +1,1 @@
+Rock Platform is a splicable platform foreground block. To splice Rock Platform, combine Cliffside and Mars Rock.

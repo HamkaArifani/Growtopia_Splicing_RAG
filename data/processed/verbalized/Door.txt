@@ -1,0 +1,1 @@
+Door is a splicable non-solid door foreground block. To splice Door, combine Dirt and Cave Background.

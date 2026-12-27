@@ -1,0 +1,1 @@
+Granite Block is a splicable solid foreground block. To splice Granite Block, combine Sandstone and Stone Wall.
